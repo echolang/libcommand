@@ -32,7 +32,7 @@ $r = $app->parse(env::argv());
 That parse can refuse. [Getting started](/guide/) is the driver that handles the refusal, then the work.
 
 ```bash
-epm add echolang/libcommand --git https://github.com/echolang/libcommand --range ^0.1
+epm add echolang/libcommand
 ```
 
 Echo sees the `command` namespace as soon as the module loads. The C shim rides along from libcommand's own manifest. You don't compile it yourself.

@@ -13,7 +13,7 @@ The namespace is `command`. Widgets live in `command::element`. One module load 
 From your project directory:
 
 ```bash
-epm add echolang/libcommand --git https://github.com/echolang/libcommand --range ^0.1
+epm add echolang/libcommand
 ```
 
 ## A complete pass
