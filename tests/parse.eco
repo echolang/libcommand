@@ -242,6 +242,32 @@ test a_passthrough_hands_over_everything_after_its_last_positional
     assert($r->parsed->tail[3] == '-x', 'after it');
 }
 
+test a_passthrough_without_positionals_begins_at_once
+{
+    command::Command $app = greet();
+    command::Subcommand $art = $app->command('art', 'call it', 'Call it.');
+    $app->passthrough($art);
+    $app->tail(false);
+
+    array<string> $words = array<string>();
+    $words[] = 'art';
+    $words[] = '--check';
+    $words[] = 'push';
+    $words[] = '-n';
+    command::Outcome $r = $app->parse(argv($words));
+
+    assert($r->error == null, 'nothing refused');
+    assert($r->parsed->positionals->count() == 0, 'none of its own');
+    assert($r->parsed->tail->count() == 3, 'three for the tool');
+    assert($r->parsed->tail[0] == '--check', 'a flag, verbatim');
+
+    array<string> $bare = array<string>();
+    $bare[] = 'art';
+    command::Outcome $alone = $app->parse(argv($bare));
+    assert($alone->error == null, 'nothing to hand over is fine');
+    assert($alone->parsed->tail->count() == 0, 'an empty tail');
+}
+
 test a_passthrough_still_reads_flags_before_its_positional
 {
     command::Command $app = greet();

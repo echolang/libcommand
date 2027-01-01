@@ -472,7 +472,8 @@ public class Command
      * For a subcommand that runs another program, `run <tool> <args...>`:
      * the args are the tool's, so `--help` among them is the tool's help.
      * The subcommand's own flags still go before its last positional. Needs
-     * a bounded positional count, since that is what says where it ends.
+     * a bounded positional count, since that is what says where it ends. One
+     * without positionals hands over everything after its own name.
      */
     public function passthrough(Subcommand $cmd) : void
     {

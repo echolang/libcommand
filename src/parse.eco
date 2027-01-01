@@ -246,6 +246,13 @@ class Parser
                 }
                 $this->out->command = Subcommand($cmd->id, $cmd->bit);
                 $this->out->hasCommand = true;
+
+                // with no positional to wait for, the rest begins here
+                if ($this->passesThroughHere()) {
+                    $this->takeRest();
+                    return null;
+                }
+
                 $this->i = $this->i + 1;
                 return null;
             }
@@ -318,7 +325,7 @@ class Parser
         return null;
     }
 
-    // the selected subcommand passes through, and the positional just taken was its last
+    // the selected subcommand passes through, and it has all its positionals
     function passesThroughHere() : bool
     {
         if (!$this->out->hasCommand) {

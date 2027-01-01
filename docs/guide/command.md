@@ -55,7 +55,7 @@ $app->positional($run, '[<tool>]', 'the tool', 'The program to run.', 0, 1, '');
 $app->passthrough($run);
 ```
 
-So `app run gen --help api.yaml` gives `gen` as the positional and `--help api.yaml` to `gen`. The subcommand's own flags still go in front of the tool's name, and the passthrough starts only once the positional count reaches its max, so the max has to be a number and not `-1`.
+So `app run gen --help api.yaml` gives `gen` as the positional and `--help api.yaml` to `gen`. The subcommand's own flags still go in front of the tool's name, and the passthrough starts only once the positional count reaches its max, so the max has to be a number and not `-1`. A subcommand that takes no positional at all hands over everything after its own name, `--help` included.
 
 ## Values
 
